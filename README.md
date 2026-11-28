@@ -29,6 +29,7 @@ by **Ahmet033**
 | Monet (wallpaper) colors, off by default | ✅ (new in v1.3) |
 | Turkish and English (Chinese as in the original) | ✅ (new in v1.3) |
 | Pro mode | ✅ |
+| Night mode photos (single normal capture, no multi-frame SuperNight) | ✅ (fixed in v1.5) |
 
 \* The beautify effect is subtle in the live preview but is fully applied to the captured photo.
 
@@ -39,6 +40,10 @@ by **Ahmet033**
 | Settings (English) | Monet switch | Turkish UI | 24 / 28 / 35 mm |
 | <img src="screenshots/05-hizli-menu-tr.jpg" width="200"> | <img src="screenshots/06-modlar-tr.jpg" width="200"> |
 | Quick menu | More modes |
+
+### What's new in v1.5
+
+- **Night mode photos no longer close the camera** ("Can't connect to the camera"). The zeus HAL has no SuperNight processing, so Night now takes a normal photo. Expect about the same result as Photo mode. Tested with the rear cameras; the front camera was not tested in Night.
 
 ### What's new in v1.4
 
@@ -75,7 +80,7 @@ Magisk and APatch were **not** tested. Other AOSP-based Android 17 ROMs with the
 ### Install
 
 1. If you have the Xiaomi 12 (cupid) Leica module (`cupid-miuicamera`) installed, **remove it first** and reboot.
-2. Download `zeus-hyperos-leica-camera-aosp-v1.4.zip` from [Releases](../../releases).
+2. Download `zeus-hyperos-leica-camera-aosp-v1.5.zip` from [Releases](../../releases).
 3. Install it from your root manager (KernelSU / BakaSU).
 4. Reboot.
 
@@ -90,8 +95,8 @@ Remove the module from your root manager and reboot. The package cache is cleare
 - The beautify effect is subtle in the live preview but is fully applied to the captured photo.
 - The camera app puts the watermark on rear camera photos only.
 - Leica Authentic has separate color tables for food, people, night, plants and sunrise / sunset. Only the general and plants tables were seen working in tests; the others were not triggered.
-- The module zip of v1.4 was not flashed as is: its camera code was tested on zeus with the camera built into the ROM, and its install and mount scripts are the same as v1.3.
-- Not tested yet: Night, Slow motion, Time-lapse, Long exposure, Panorama, Supermoon, Short film, Movie effects, Clone, AI watermark.
+- The module zip of v1.5 was not flashed as is: its camera code was tested on zeus as an update over the camera built into the ROM, and its install and mount scripts are the same as v1.3.
+- Not tested yet: Slow motion, Time-lapse, Long exposure, Panorama, Supermoon, Short film, Movie effects, Clone, AI watermark.
 - Made for HyperOS Camera `1+6.2.000360.1` only; the patches use fixed offsets.
 
 ### What was wrong and how it was fixed
@@ -164,6 +169,7 @@ HyperOS Camera and the included camera libraries are the property of Xiaomi. Thi
 | Monet (duvar kâğıdı) renkleri, varsayılan kapalı | ✅ (v1.3'te yeni) |
 | Türkçe ve İngilizce (Çince orijinaldeki gibi) | ✅ (v1.3'te yeni) |
 | Pro mod | ✅ |
+| Gece modu fotoğrafı (tek normal çekim, çok kareli SuperNight yok) | ✅ (v1.5'te düzeldi) |
 
 \* Güzelleştirme etkisi önizlemede hafif görünür, çekilen fotoğrafa ise tam olarak uygulanır.
 
@@ -174,6 +180,10 @@ HyperOS Camera and the included camera libraries are the property of Xiaomi. Thi
 | Ayarlar (İngilizce) | Monet anahtarı | Türkçe arayüz | 24 / 28 / 35 mm |
 | <img src="screenshots/05-hizli-menu-tr.jpg" width="200"> | <img src="screenshots/06-modlar-tr.jpg" width="200"> |
 | Hızlı menü | Diğer modlar |
+
+### v1.5'te yeni
+
+- **Gece modunda fotoğraf çekince kamera artık kapanmıyor** ("Kameraya bağlanılamıyor"). zeus'un kamera katmanında SuperNight işlemesi yok, bu yüzden Gece modu artık normal fotoğraf çekiyor. Sonuç Fotoğraf moduyla aşağı yukarı aynı. Arka kameralarla denendi; ön kamera Gece modunda denenmedi.
 
 ### v1.4'te yeni
 
@@ -210,7 +220,7 @@ Magisk ve APatch ile **denenmedi**. Aynı zeus vendor'ını kullanan diğer AOSP
 ### Kurulum
 
 1. Xiaomi 12 (cupid) Leica modülü (`cupid-miuicamera`) kuruluysa **önce onu kaldırıp** yeniden başlat.
-2. [Releases](../../releases) bölümünden `zeus-hyperos-leica-camera-aosp-v1.4.zip` dosyasını indir.
+2. [Releases](../../releases) bölümünden `zeus-hyperos-leica-camera-aosp-v1.5.zip` dosyasını indir.
 3. Root yöneticinden (KernelSU / BakaSU) kur.
 4. Telefonu yeniden başlat.
 
@@ -225,8 +235,8 @@ Modülü root yöneticisinden kaldır ve yeniden başlat. Paket önbelleği kend
 - Güzelleştirme etkisi önizlemede hafif görünür, çekilen fotoğrafa ise tam olarak uygulanır.
 - Kamera uygulaması filigranı yalnız arka kamera fotoğraflarına ekliyor.
 - Leica Authentic'in yemek, insan, gece, bitki ve gün doğumu / batımı için ayrı renk tabloları var. Testlerde yalnız genel ve bitki tablolarının çalıştığı görüldü, diğerleri tetiklenmedi.
-- v1.4 modül zip'i olduğu hâliyle kurulup denenmedi: kamera kodu zeus'ta, kamerası ROM'a gömülü sistemde denendi; kurulum ve bağlama betikleri v1.3 ile aynı.
-- Henüz denenmeyenler: Night, Slow motion, Time-lapse, Long exposure, Panorama, Supermoon, Short film, Movie effects, Clone, AI watermark.
+- v1.5 modül zip'i olduğu hâliyle kurulup denenmedi: kamera kodu zeus'ta, ROM'a gömülü kameranın üstüne güncelleme olarak denendi; kurulum ve bağlama betikleri v1.3 ile aynı.
+- Henüz denenmeyenler: Slow motion, Time-lapse, Long exposure, Panorama, Supermoon, Short film, Movie effects, Clone, AI watermark.
 - Sadece HyperOS Kamera `1+6.2.000360.1` için yapıldı; yamalar sabit konumlara uygulanır.
 
 ### Sorun neydi, nasıl düzeldi
