@@ -182,9 +182,26 @@ def patch_classes2(work, java, smali, baksmali):
            r"\1if-nez v2, \2\3")])
     print("  [ok] classes2.dex w5.s0.x(): binning stream if present, else stream 1")
     smali_diff(out, "classes2")
+    patch_night(out)
     print("  [ok] classes2.dex w5.d.o(): focal length fallback (0 mm fix), Monet switch")
     run([java, "-Xmx8g", "-jar", smali, "a", out, "--api", "29", "-o", dex])
     shutil.rmtree(out)
+
+
+def patch_night(out):
+    """Night photos: the zeus HAL has no SuperNight feature graph and the capture killed the
+    camera. Never enable SuperNight and always take Night photos as a normal parallel still."""
+    p = os.path.join(out, "u3", "u.smali")
+    s = open(p).read()
+    old = "iput-boolean v10, v7, Lw5/C;->n1:Z"
+    if s.count(old) != 1:
+        sys.exit("ERROR: u3.u SuperNight flag not found - wrong APK?")
+    open(p, "w").write(s.replace(old, "const/4 v10, 0x0\n\n    " + old))
+    edit(out, "F3/i", ".method public final c()Ljava/lang/Object;",
+         [(r"\.registers.*", ".registers 2\n\n    const/4 p0, 0x5\n\n"
+                             "    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
+                             "    move-result-object p0\n\n    return-object p0\n")])
+    print("  [ok] classes2.dex Night: SuperNight off, shot type 5")
 
 
 def smali_diff(out, name):
