@@ -1,0 +1,222 @@
+--- a/classes/C2/c.smali
++++ b/classes/C2/c.smali
+@@ -680,7 +680,8 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_12f
++    # zeus: harici istekte ham kimlik 0 video oturumunu bozuyor; mantiksal kimlik yolunu kullan
++    goto :cond_12f
+ 
+     invoke-static {}, Lx6/f;->V()Lx6/f;
+ 
+@@ -5363,6 +5364,17 @@
+     :cond_161
+     if-nez v2, :cond_179
+ 
++    # zeus: harici video isteginde (u != 0/6/7/8) ana fiziksel kamera (0) oturumu bozuyor
++    invoke-static {}, Lh2/a;->c()Lv2/T;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Lv2/T;->S()Z
++
++    move-result v3
++
++    if-eqz v3, :cond_179
++
+     const-string p0, "Use main camera when no supportVideoSATForVideoQuality, mode: "
+ 
+     const-string v0, ", video quality: "
+--- a/classes/s2/h0.smali
++++ b/classes/s2/h0.smali
+@@ -2133,6 +2133,24 @@
+     if-nez v0, :cond_2d0
+ 
+     :cond_337
++    # zeus: arka kamera video bokeh 720p30 kalsin (rearvideo kutuphanesi 720p)
++    invoke-static {}, Lcom/android/camera/data/data/j;->B1()Z
++
++    move-result v0
++
++    if-eqz v0, :zeus_1080
++
++    invoke-static {}, Lh2/a;->g()Lv2/T;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Lv2/T;->O()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_2d0
++
++    :zeus_1080
+     const/16 v3, 0x600
+ 
+     iput v3, v1, Ls2/q1$a;->b:I
+--- a/classes/s7/c.smali
++++ b/classes/s7/c.smali
+@@ -1628,6 +1628,14 @@
+     goto :goto_5a1
+ 
+     :goto_5b0
++    # zeus: on portrede PortraitRawData yok (null) -> ham veri bolumunu atla
++    if-nez v19, :zeus_raw_var
++
++    invoke-interface {v1}, Lgi/e;->release()V
++
++    goto :goto_5e9
++
++    :zeus_raw_var
+     :try_start_5b0
+     invoke-interface/range {v19 .. v19}, Lgi/e;->a()Z
+ 
+--- a/classes/v2/T.smali
++++ b/classes/v2/T.smali
+@@ -800,6 +800,31 @@
+ .method public final J()I
+     .registers 3
+ 
++    # zeus: Monet acik ise sistem vurgu rengi (system_accent1_300)
++    const-string v0, "pref_monet_color_key"
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v0, v1}, Lii/a;->h(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-eqz v0, :zeus_monet_yok
++
++    invoke-static {}, Lcom/xiaomi/camera/basic/Global;->getApplication()Landroid/app/Application;
++
++    move-result-object v0
++
++    const v1, 0x106003c
++
++    invoke-virtual {v0, v1}, Landroid/app/Application;->getColor(I)I
++
++    move-result v0
++
++    return v0
++
++    :zeus_monet_yok
++
+     iget-boolean v0, p0, Lv2/T;->A:Z
+ 
+     if-eqz v0, :cond_f
+--- a/classes/com/android/camera/module/Camera2Module.smali
++++ b/classes/com/android/camera/module/Camera2Module.smali
+@@ -42122,6 +42122,12 @@
+     const/16 v1, 0x3d
+ 
+     :goto_68
++    # zeus: arka portrede 1x/3.2x rolleri ters (63<->61 takas)
++    if-nez v0, :zeus_on
++
++    rsub-int/lit8 v1, v1, 0x7c
++
++    :zeus_on
+     invoke-static {}, Lcom/android/camera/data/data/E;->I()Z
+ 
+     move-result v2
+--- a/classes/com/android/camera/fragment/settings/CameraCapturePreferenceFragment.smali
++++ b/classes/com/android/camera/fragment/settings/CameraCapturePreferenceFragment.smali
+@@ -1122,7 +1122,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_28
++    goto :cond_28
+ 
+     const v1, 0x7f141378
+ 
+--- a/classes/com/android/camera/fragment/settings/CameraCommonPreferenceFragment.smali
++++ b/classes/com/android/camera/fragment/settings/CameraCommonPreferenceFragment.smali
+@@ -1296,7 +1296,7 @@
+ .end method
+ 
+ .method public addCustomizationPreferences()V
+-    .registers 6
++    .registers 12
+ 
+     const-string v0, "category_customization"
+ 
+@@ -1388,6 +1388,55 @@
+     invoke-virtual {p0, v0, v2, v3, v1}, Lcom/android/camera/fragment/settings/b;->addPreference(Landroidx/preference/PreferenceGroup;Ljava/lang/String;II)V
+ 
+     :cond_60
++    # zeus: Monet dinamik renk secenegi (Joshaby 0005 karsiligi)
++    move-object/from16 v5, p0
++
++    move-object v6, v0
++
++    const-string v7, "pref_monet_color_key"
++
++    const/4 v8, 0x0
++
++    const v9, 0x7f140faf
++
++    const/4 v10, -0x1
++
++    invoke-virtual/range {v5 .. v10}, Lcom/android/camera/fragment/settings/b;->addCheckBoxPreference(Landroidx/preference/PreferenceGroup;Ljava/lang/String;ZII)Landroidx/preference/CheckBoxPreference;
++
++    move-result-object v2
++
++    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
++
++    move-result-object v3
++
++    const-string v4, "tr"
++
++    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :zeus_en
++
++    const-string v3, "Dinamik renkler (Monet)"
++
++    const-string v4, "Duvar ka\u011f\u0131d\u0131 renklerini kullan"
++
++    goto :zeus_set
++
++    :zeus_en
++    const-string v3, "Dynamic colors (Monet)"
++
++    const-string v4, "Use system Material You accent palette"
++
++    :zeus_set
++    invoke-virtual {v2, v3}, Landroidx/preference/Preference;->e0(Ljava/lang/String;)V
++
++    invoke-virtual {v2, v4}, Landroidx/preference/Preference;->c0(Ljava/lang/CharSequence;)V
++
+     sget-object v2, Ls9/a;->a:Ls9/b;
+ 
+     invoke-interface {v2}, Ls9/b;->d()Lt9/f;
+--- a/classes/com/android/camera/features/mode/street/StreetModuleEntry.smali
++++ b/classes/com/android/camera/features/mode/street/StreetModuleEntry.smali
+@@ -105,6 +105,7 @@
+ .method public support()Z
+     .registers 1
+ 
++    # zeus: Fastshot HAL desteklemiyor
+     const/4 p0, 0x0
+ 
+     return p0
+--- a/classes/com/android/camera/features/mode/night/photo/NightModule.smali
++++ b/classes/com/android/camera/features/mode/night/photo/NightModule.smali
+@@ -498,7 +498,7 @@
+         type = 0x0
+     .end annotation
+ 
+-    const/4 p0, 0x0
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method
