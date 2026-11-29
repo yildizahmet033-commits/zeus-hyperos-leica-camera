@@ -1,0 +1,134 @@
+--- a/classes4/럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣.smali
++++ b/classes4/럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣.smali
+@@ -4964,7 +4964,8 @@
+ .method public t4()Z
+     .registers 1
+ 
+-    instance-of p0, p0, L됾됲됰둳됰됴둳됹됸됫됴됾됸둳됞됵됸됳됻됸됳됺;
++    # zeus: Leica Authentic GPU yolu (6.2 l3=true karsiligi)
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method
+--- a/classes4/n9/f1.smali
++++ b/classes4/n9/f1.smali
+@@ -1200,7 +1200,8 @@
+ 
+     move-result-object v2
+ 
+-    goto :goto_3c
++    # zeus: binning akisi yoksa (portre) tam akisa dus
++    if-nez v2, :goto_3c
+ 
+     :cond_38
+     :goto_38
+--- a/classes4/n9/g.smali
++++ b/classes4/n9/g.smali
+@@ -21615,7 +21615,7 @@
+     return-object p0
+ .end method
+ 
+-.method public static t(Ln9/f;)F
++.method public static tOrig(Ln9/f;)F
+     .registers 5
+ 
+     const/4 v0, 0x0
+@@ -25679,3 +25679,87 @@
+     :cond_4c
+     return v0
+ .end method
++
++.method public static t(Ln9/f;)F
++    .registers 3
++
++    invoke-static {p0}, Ln9/g;->tOrig(Ln9/f;)F
++
++    move-result v0
++
++    const/4 v1, 0x0
++
++    cmpl-float v1, v0, v1
++
++    if-nez v1, :done
++
++    if-eqz p0, :done
++
++    invoke-static {p0}, Ln9/g;->zeusFocal(Ln9/f;)F
++
++    move-result v0
++
++    :done
++    return v0
++.end method
++
++.method public static zeusFocal(Ln9/f;)F
++    .registers 4
++
++    const/high16 v0, 0x41c00000    # 24.0f
++
++    iget-object p0, p0, Ln9/f;->d:Landroid/hardware/camera2/CameraCharacteristics;
++
++    if-eqz p0, :end
++
++    sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->LENS_INFO_AVAILABLE_FOCAL_LENGTHS:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, [F
++
++    if-eqz p0, :end
++
++    array-length v1, p0
++
++    if-eqz v1, :end
++
++    const/4 v1, 0x0
++
++    aget p0, p0, v1
++
++    const/high16 v1, 0x40400000    # 3.0f
++
++    cmpg-float v1, p0, v1
++
++    if-gez v1, :not_uw
++
++    const v0, 0x4179999a    # 15.6f = 24 x 0.65
++
++    return v0
++
++    :not_uw
++    const/high16 v1, 0x40a00000    # 5.0f
++
++    cmpg-float v1, p0, v1
++
++    if-gez v1, :not_front
++
++    const/high16 v0, 0x41c80000    # 25.0f
++
++    return v0
++
++    :not_front
++    const/high16 v1, 0x40e00000    # 7.0f
++
++    cmpl-float v1, p0, v1
++
++    if-lez v1, :end
++
++    const/high16 v0, 0x42400000    # 48.0f = 24 x 2
++
++    :end
++    return v0
++.end method
+--- a/classes4/n9/k0.smali
++++ b/classes4/n9/k0.smali
+@@ -316,6 +316,8 @@
+ 
+     :cond_34
+     :goto_34
++    const/4 p2, 0x0
++
+     const-string p3, "applyMiviSuperNight: "
+ 
+     const-string v0, ", applyType = "
