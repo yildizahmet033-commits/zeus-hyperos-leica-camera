@@ -28,7 +28,7 @@ by **Ahmet033**
 | Video bokeh: rear 720p30, front 1080p30 | ✅ (rear fixed in v1.2) |
 | Monet (wallpaper) colors, off by default | ✅ (new in v1.3) |
 | Turkish and English (Chinese as in the original) | ✅ (new in v1.3) |
-| Pro mode | ✅ |
+| Pro mode | ✅ (zoom buttons fixed in v2.1) |
 | Night mode photos (single normal capture, no multi-frame SuperNight) | ✅ (fixed in v1.5) |
 | Video recording from other apps (camera intent) | ✅ (fixed in v2.0) |
 
@@ -41,6 +41,12 @@ by **Ahmet033**
 | Settings (English) | Monet switch | Turkish UI | 24 / 28 / 35 mm |
 | <img src="screenshots/05-hizli-menu-tr.jpg" width="200"> | <img src="screenshots/06-modlar-tr.jpg" width="200"> |
 | Quick menu | More modes |
+
+### What's new in v2.1
+
+- **Flash in Portrait mode** (rear camera). It is in the top menu (down arrow). The zeus HAL reports no portrait flash, so the app hid it.
+- **Pro mode zoom buttons fixed** in 50MP and 12.5MP. After 5x, the 1x label moved onto the 5x button and 5x stopped working. Reported by MICKY.
+- **Launcher icon** is now a proper adaptive icon (no square inside a white circle).
 
 ### What's new in v2.0
 
@@ -94,12 +100,23 @@ Magisk and APatch were **not** tested. Other AOSP-based Android 17 ROMs with the
 
 ### Install
 
+There are two files in [Releases](../../releases). Use **one** of them:
+
+| File | Who should use it | How |
+|---|---|---|
+| `zeus-hyperos-leica-camera-aosp-v2.1.zip` (module) | **Most users.** AOSP-based ROMs (EvolutionX, crDroid, Axion, ...) with root (KernelSU / BakaSU). Brings the camera **and** the libraries it needs. | See below |
+| `HyperOS-Leica-Camera-6.7-zeus-v2.1.apk` (APK only) | ROMs that **already have this camera built in** (from v2.0 or later, signed with the same key), or users updating a ROM's camera. No root needed. | Install it like a normal app (or `adb install -r`). It updates the camera; settings are kept. |
+
+**Module:**
+
 1. If you have the Xiaomi 12 (cupid) Leica module (`cupid-miuicamera`) installed, **remove it first** and reboot.
-2. Download `zeus-hyperos-leica-camera-aosp-v2.0.zip` from [Releases](../../releases).
-3. Install it from your root manager (KernelSU / BakaSU).
+2. Download `zeus-hyperos-leica-camera-aosp-v2.1.zip`.
+3. Install it from your root manager (KernelSU / BakaSU). If v2.0 is installed, just install v2.1 over it (or use the update button in the root manager).
 4. Reboot.
 
 The installer clears Android's package cache automatically, which is needed for the system to pick up the new camera. The first launch resets the camera app's own settings once (the app signature changes). Photos and videos are not affected.
+
+**APK only:** do **not** use it on a ROM without the camera libraries (a plain AOSP ROM); the camera will not open there. If the install fails with a signature error, your ROM's camera is signed with another key: use the module instead.
 
 ### Uninstall
 
@@ -186,7 +203,7 @@ HyperOS Camera and the included camera libraries are the property of Xiaomi. Thi
 | Video bokeh: arka 720p30, ön 1080p30 | ✅ (arka v1.2'de düzeldi) |
 | Monet (duvar kâğıdı) renkleri, varsayılan kapalı | ✅ (v1.3'te yeni) |
 | Türkçe ve İngilizce (Çince orijinaldeki gibi) | ✅ (v1.3'te yeni) |
-| Pro mod | ✅ |
+| Pro mod | ✅ (yakınlaştırma düğmeleri v2.1'de düzeldi) |
 | Gece modu fotoğrafı (tek normal çekim, çok kareli SuperNight yok) | ✅ (v1.5'te düzeldi) |
 | Başka uygulamalardan video kaydı | ✅ (v2.0'da düzeldi) |
 
@@ -199,6 +216,12 @@ HyperOS Camera and the included camera libraries are the property of Xiaomi. Thi
 | Ayarlar (İngilizce) | Monet anahtarı | Türkçe arayüz | 24 / 28 / 35 mm |
 | <img src="screenshots/05-hizli-menu-tr.jpg" width="200"> | <img src="screenshots/06-modlar-tr.jpg" width="200"> |
 | Hızlı menü | Diğer modlar |
+
+### v2.1'de yeni
+
+- **Portre modunda flaş** (arka kamera). Üstteki menüde (aşağı ok). zeus HAL portre flaşı bildirmediği için uygulama gizliyordu.
+- **Pro mod yakınlaştırma düğmeleri düzeldi** (50MP ve 12.5MP). 5x'ten sonra 1x yazısı 5x düğmesine geçiyor, 5x çalışmıyordu. MICKY bildirdi.
+- **Ana ekran simgesi** artık düzgün uyarlanabilir simge (beyaz daire içinde kare yok).
 
 ### v2.0'da yeni
 
@@ -252,12 +275,23 @@ Magisk ve APatch ile **denenmedi**. Aynı zeus vendor'ını kullanan diğer AOSP
 
 ### Kurulum
 
+[Releases](../../releases) bölümünde iki dosya var. **Birini** kullan:
+
+| Dosya | Kim kullanmalı | Nasıl |
+|---|---|---|
+| `zeus-hyperos-leica-camera-aosp-v2.1.zip` (modül) | **Çoğu kullanıcı.** Root'lu (KernelSU / BakaSU) AOSP tabanlı ROM'lar (EvolutionX, crDroid, Axion, ...). Kamerayı **ve** gereken kütüphaneleri getirir. | Aşağıda |
+| `HyperOS-Leica-Camera-6.7-zeus-v2.1.apk` (yalnız APK) | Bu kamera **içinde gömülü gelen** ROM'lar (v2.0 ve sonrası, aynı anahtarla imzalı) ya da ROM kamerasını güncelleyenler. Root gerekmez. | Normal uygulama gibi kur (ya da `adb install -r`). Kamerayı günceller, ayarlar korunur. |
+
+**Modül:**
+
 1. Xiaomi 12 (cupid) Leica modülü (`cupid-miuicamera`) kuruluysa **önce onu kaldırıp** yeniden başlat.
-2. [Releases](../../releases) bölümünden `zeus-hyperos-leica-camera-aosp-v2.0.zip` dosyasını indir.
-3. Root yöneticinden (KernelSU / BakaSU) kur.
+2. `zeus-hyperos-leica-camera-aosp-v2.1.zip` dosyasını indir.
+3. Root yöneticinden (KernelSU / BakaSU) kur. v2.0 kuruluysa üstüne kurman yeter (ya da root yöneticisindeki güncelle düğmesi).
 4. Telefonu yeniden başlat.
 
 Kurulum, sistemin yeni kamerayı görebilmesi için gereken Android paket önbelleği temizliğini kendisi yapar. İlk açılışta kamera uygulamasının kendi ayarları bir kez sıfırlanır (uygulama imzası değiştiği için). Fotoğraf ve videolarına dokunulmaz.
+
+**Yalnız APK:** kamera kütüphaneleri olmayan bir ROM'da (düz AOSP) **kullanma**, kamera açılmaz. İmza hatasıyla kurulmazsa ROM'un kamerası başka anahtarla imzalıdır: modülü kullan.
 
 ### Kaldırma
 

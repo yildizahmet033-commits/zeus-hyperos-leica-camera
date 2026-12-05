@@ -1,0 +1,92 @@
+--- a/n9/g.smali	2026-12-05 22:18:17.709125014 +0300
++++ b/n9/g.smali	2026-12-05 21:40:18.221986909 +0300
+@@ -9089,54 +9089,11 @@
+ .end method
+ 
+ .method public static U1(Ln9/f;)Z
+-    .registers 5
+-
+-    const/4 v0, 0x0
+-
+-    if-eqz p0, :cond_28
+-
+-    invoke-virtual {p0}, Ln9/f;->o()LDh/a;
+-
+-    move-result-object p0
+-
+-    if-eqz p0, :cond_23
+-
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    const-string v2, "isPortraitFlashSupported : "
+-
+-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    iget-boolean v2, p0, LDh/a;->s:Z
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    new-array v2, v0, [Ljava/lang/Object;
+-
+-    const-string v3, "CameraCapabilities"
+-
+-    invoke-static {v3, v1, v2}, Lcom/android/camera/log/Log;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+-
+-    iget-boolean p0, p0, LDh/a;->s:Z
+-
+-    goto :goto_24
+-
+-    :cond_23
+-    move p0, v0
+-
+-    :goto_24
+-    if-eqz p0, :cond_28
++    .registers 1
+ 
+     const/4 p0, 0x1
+ 
+     return p0
+-
+-    :cond_28
+-    return v0
+ .end method
+ 
+ .method public static U2(Ln9/f;)Z
+--- a/k9/l.smali	2026-12-05 22:18:17.627338564 +0300
++++ b/k9/l.smali	2026-12-05 21:50:52.395266274 +0300
+@@ -1557,7 +1557,11 @@
+ 
+     if-ltz v9, :cond_9a
+ 
+-    invoke-static {p3}, Lx6/f;->g0(I)Z
++    invoke-static {p0}, Lcom/android/camera/data/data/o;->h(I)Ljava/lang/String;
++
++    move-result-object v9
++
++    invoke-virtual {v3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v9
+ 
+@@ -1865,10 +1869,17 @@
+     invoke-virtual {p2, p0, v6}, Lcom/android/camera/data/data/c;->setComponentValue(ILjava/lang/String;)V
+ 
+     :cond_17a
+-    if-eqz p1, :cond_17d
++    if-eqz p1, :cond_ultra_chk
+ 
+     goto :goto_181
+ 
++    :cond_ultra_chk
++    invoke-virtual {v6, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p1
++
++    if-eqz p1, :goto_181
++
+     :cond_17d
+     invoke-static {p4, v5}, Lk9/l;->V8(Lcom/android/camera/module/X;Z)V
+ 
