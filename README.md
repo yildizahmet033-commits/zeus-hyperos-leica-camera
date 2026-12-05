@@ -106,6 +106,7 @@ There are two files in [Releases](../../releases). Use **one** of them:
 |---|---|---|
 | `zeus-hyperos-leica-camera-aosp-v2.1.zip` (module) | **Most users.** AOSP-based ROMs (EvolutionX, crDroid, Axion, ...) with root (KernelSU / BakaSU). Brings the camera **and** the libraries it needs. | See below |
 | `HyperOS-Leica-Camera-6.7-zeus-v2.1.apk` (APK only) | ROMs that **already have this camera built in** (from v2.0 or later, signed with the same key), or users updating a ROM's camera. No root needed. | Install it like a normal app (or `adb install -r`). It updates the camera; settings are kept. |
+| `HyperOS-Leica-Camera-6.7-zeus-v2.1.apk` (APK only) | **Stock HyperOS ROM** (reported working by a user on stock HyperOS 3, Android 15). No root, no module needed: the camera libraries are already in the ROM. | Install it like a normal app. If it fails with a signature error, remove the old camera update first. |
 
 **Module:**
 
@@ -281,6 +282,7 @@ Magisk ve APatch ile **denenmedi**. Aynı zeus vendor'ını kullanan diğer AOSP
 |---|---|---|
 | `zeus-hyperos-leica-camera-aosp-v2.1.zip` (modül) | **Çoğu kullanıcı.** Root'lu (KernelSU / BakaSU) AOSP tabanlı ROM'lar (EvolutionX, crDroid, Axion, ...). Kamerayı **ve** gereken kütüphaneleri getirir. | Aşağıda |
 | `HyperOS-Leica-Camera-6.7-zeus-v2.1.apk` (yalnız APK) | Bu kamera **içinde gömülü gelen** ROM'lar (v2.0 ve sonrası, aynı anahtarla imzalı) ya da ROM kamerasını güncelleyenler. Root gerekmez. | Normal uygulama gibi kur (ya da `adb install -r`). Kamerayı günceller, ayarlar korunur. |
+| `HyperOS-Leica-Camera-6.7-zeus-v2.1.apk` (yalnız APK) | **Stok HyperOS ROM** (bir kullanıcı stok HyperOS 3, Android 15'te çalıştığını bildirdi). Root ve modül gerekmez: kamera kütüphaneleri ROM'da zaten var. | Normal uygulama gibi kur. İmza hatası verirse önce eski kamera güncellemesini kaldır. |
 
 **Modül:**
 
