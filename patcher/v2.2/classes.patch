@@ -1,0 +1,99 @@
+--- a/o6/n.smali
++++ b/o6/n.smali
+@@ -5537,9 +5537,9 @@
+ 
+     if-eqz v0, :cond_192
+ 
+-    new-instance v0, Landroid/util/Size;
++    invoke-static {v5, v2, v1}, Lo6/n;->zeusYarimBoyut(Ljava/util/List;II)Landroid/util/Size;
+ 
+-    invoke-direct {v0, v2, v1}, Landroid/util/Size;-><init>(II)V
++    move-result-object v0
+ 
+     iput-object v0, p0, Lo6/n;->i:Landroid/util/Size;
+ 
+@@ -7566,3 +7566,84 @@
+     :cond_4d
+     return-void
+ .end method
++
++# zeus: listedeki, istenen orana uyan (fark < 0.02) ve istenenden buyuk olmayan en buyuk boyut; yoksa istenen
++.method public static zeusYarimBoyut(Ljava/util/List;II)Landroid/util/Size;
++    .registers 12
++
++    new-instance v0, Landroid/util/Size;
++
++    invoke-direct {v0, p1, p2}, Landroid/util/Size;-><init>(II)V
++
++    if-lez p2, :son
++
++    const/4 v1, 0x0
++
++    int-to-float v2, p1
++
++    int-to-float v3, p2
++
++    div-float/2addr v2, v3
++
++    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object p0
++
++    :dongu
++    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v3
++
++    if-eqz v3, :son
++
++    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Landroid/util/Size;
++
++    invoke-virtual {v3}, Landroid/util/Size;->getWidth()I
++
++    move-result v4
++
++    invoke-virtual {v3}, Landroid/util/Size;->getHeight()I
++
++    move-result v5
++
++    if-lez v5, :dongu
++
++    if-gt v4, p1, :dongu
++
++    if-gt v5, p2, :dongu
++
++    mul-int v6, v4, v5
++
++    if-le v6, v1, :dongu
++
++    int-to-float v4, v4
++
++    int-to-float v5, v5
++
++    div-float/2addr v4, v5
++
++    sub-float/2addr v4, v2
++
++    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
++
++    move-result v4
++
++    const v5, 0x3ca3d70a    # 0.02f
++
++    cmpg-float v4, v4, v5
++
++    if-gez v4, :dongu
++
++    move v1, v6
++
++    move-object v0, v3
++
++    goto :dongu
++
++    :son
++    return-object v0
++.end method
