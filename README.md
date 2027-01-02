@@ -1,5 +1,9 @@
 # HyperOS Leica Camera for Xiaomi 12 Pro (zeus)
 
+> **Using this in your ROM or module?** Credit **Ahmet033** and link to this repository:
+> https://github.com/yildizahmet033-commits/zeus-hyperos-leica-camera
+> This covers the patches, scripts and device work done here. The camera app itself belongs to Xiaomi.
+
 HyperOS Camera 6.7 with the Leica styles, patched to run on AOSP based Android 17 ROMs on zeus.
 Shipped as a root module, or as a plain APK for ROMs that already include it.
 

@@ -1,5 +1,9 @@
 # Xiaomi 12 Pro (zeus) için HyperOS Leica Kamera
 
+> **ROM'unda ya da modülünde kullanıyorsan** **Ahmet033** adını ve bu deponun bağlantısını yaz:
+> https://github.com/yildizahmet033-commits/zeus-hyperos-leica-camera
+> Bu, burada yapılan yamalar, betikler ve cihaz uyarlaması içindir. Kamera uygulamasının kendisi Xiaomi'nindir.
+
 Leica stilleriyle HyperOS Kamera 6.7, zeus'ta AOSP tabanlı Android 17 ROM'larda çalışacak şekilde
 yamalandı. Root modülü olarak, ya da kamerayı içinde getiren ROM'lar için düz APK olarak gelir.
 
